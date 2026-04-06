@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Yash Tiwari — Technical Writer & SEO Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #0d0d0b;
+  --bg2: #131310;
+  --bg3: #1a1a16;
+  --amber: #f5a623;
+  --amber-dim: #a36e14;
+  --electric: #4fffb0;
+  --red: #ff4444;
+  --ink: #e8e6df;
+  --ink-muted: #7a7870;
+  --ink-dim: #3a3a35;
+  --line: #252520;
+  --mono: 'JetBrains Mono', monospace;
+  --syne: 'Syne', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--mono);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  width: 12px; height: 12px;
+  background: var(--amber);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+  mix-blend-mode: difference;
+}
+.cursor.big { width: 40px; height: 40px; background: var(--electric); }
+
+/* NOISE GRAIN OVERLAY */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 1000;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.35;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  padding: 1.2rem 2.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(13,13,11,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-sig {
+  font-family: var(--syne); font-size: 1rem; font-weight: 800;
+  color: var(--amber); letter-spacing: -0.02em;
+}
+.nav-sig span { color: var(--ink-muted); font-weight: 400; }
+.nav-items { display: flex; gap: 2rem; }
+.nav-items a {
+  font-size: 0.7rem; color: var(--ink-muted); text-decoration: none;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-items a:hover { color: var(--amber); }
+.nav-hire {
+  font-size: 0.7rem; font-weight: 700;
+  background: var(--amber); color: #000;
+  padding: 0.4rem 1rem; letter-spacing: 0.08em;
+  text-transform: uppercase; text-decoration: none;
+  transition: background 0.2s;
+  clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+}
+.nav-hire:hover { background: var(--electric); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 8rem 2.5rem 4rem;
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+
+/* big BG text */
+.hero-bg-text {
+  position: absolute; top: 50%; left: -0.03em;
+  transform: translateY(-50%);
+  font-family: var(--syne); font-size: clamp(9rem, 20vw, 18rem);
+  font-weight: 800; line-height: 0.9;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line);
+  text-stroke: 1px var(--line);
+  pointer-events: none; user-select: none;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.hero-top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 4rem;
+}
+.hero-status {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-size: 0.68rem; color: var(--electric); letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.blink {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--electric);
+  animation: blink 1.2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.1} }
+
+.hero-coords { font-size: 0.68rem; color: var(--ink-muted); text-align: right; line-height: 1.8; }
+
+.hero-name {
+  font-family: var(--syne);
+  font-size: clamp(3.5rem, 9vw, 7.5rem);
+  font-weight: 800; line-height: 0.92;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  position: relative; z-index: 2;
+  margin-bottom: 1.5rem;
+}
+.hero-name .accent { color: var(--amber); }
+.hero-name .italic { font-style: italic; font-weight: 400; color: var(--ink-muted); }
+
+.hero-bottom {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+  position: relative; z-index: 2;
+  border-top: 1px solid var(--line); padding-top: 2rem;
+}
+.hero-desc {
+  font-size: 0.9rem; color: var(--ink-muted); line-height: 1.8; max-width: 480px;
+}
+.hero-desc strong { color: var(--amber); font-weight: 700; }
+
+.hero-stats { display: flex; flex-direction: column; gap: 1.2rem; align-items: flex-end; }
+.h-stat { text-align: right; }
+.h-stat-num {
+  font-family: var(--syne); font-size: 2.8rem; font-weight: 800;
+  color: var(--ink); line-height: 1; letter-spacing: -0.03em;
+}
+.h-stat-num span { color: var(--amber); }
+.h-stat-label { font-size: 0.65rem; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* MARQUEE */
+.marquee-wrap {
+  overflow: hidden; border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  background: var(--bg2); padding: 0.9rem 0;
+}
+.marquee-track {
+  display: flex; gap: 0;
+  animation: marquee 22s linear infinite;
+  width: max-content;
+}
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.marquee-item {
+  white-space: nowrap; padding: 0 2.5rem;
+  font-size: 0.68rem; color: var(--ink-muted);
+  text-transform: uppercase; letter-spacing: 0.15em;
+}
+.marquee-item .dot { color: var(--amber); margin: 0 0.5rem; }
+
+/* SECTION SHELL */
+.section { padding: 5rem 2.5rem; border-bottom: 1px solid var(--line); }
+.section-header {
+  display: flex; align-items: baseline; gap: 1.5rem;
+  margin-bottom: 3.5rem;
+}
+.section-num { font-size: 0.65rem; color: var(--amber); letter-spacing: 0.1em; }
+.section-title {
+  font-family: var(--syne); font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 800; color: var(--ink); letter-spacing: -0.03em; line-height: 1;
+}
+.section-title em { font-style: italic; font-weight: 400; color: var(--ink-muted); }
+
+/* WORK — editorial grid */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1px;
+  background: var(--line);
+}
+.work-card {
+  background: var(--bg);
+  padding: 2rem 1.75rem;
+  grid-column: span 4;
+  position: relative; overflow: hidden;
+  transition: background 0.25s;
+}
+.work-card:hover { background: var(--bg3); }
+.work-card.wide { grid-column: span 8; }
+.work-card.full { grid-column: span 12; }
+
+.wc-num { font-size: 0.6rem; color: var(--ink-dim); letter-spacing: 0.15em; margin-bottom: 1.2rem; }
+.wc-co {
+  font-size: 0.62rem; color: var(--amber-dim); text-transform: uppercase;
+  letter-spacing: 0.12em; margin-bottom: 0.5rem;
+}
+.wc-title {
+  font-family: var(--syne); font-size: 1.05rem; font-weight: 700;
+  color: var(--ink); line-height: 1.3; margin-bottom: 0.9rem;
+}
+.work-card.wide .wc-title { font-size: 1.4rem; }
+.wc-body {
+  font-size: 0.78rem; color: var(--ink-muted); line-height: 1.7;
+  margin-bottom: 1.2rem;
+}
+.wc-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+.wc-tag {
+  font-size: 0.6rem; padding: 0.2rem 0.55rem;
+  border: 1px solid var(--ink-dim); color: var(--ink-muted);
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.wc-link {
+  font-size: 0.68rem; color: var(--amber); text-decoration: none;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  transition: gap 0.2s;
+}
+.wc-link:hover { gap: 0.8rem; }
+.wc-lock { font-size: 0.68rem; color: var(--ink-dim); font-style: italic; }
+
+/* corner accent on wide card */
+.work-card.wide::before {
+  content: '';
+  position: absolute; top: 0; right: 0;
+  width: 0; height: 0;
+  border-style: solid;
+  border-width: 0 3rem 3rem 0;
+  border-color: transparent var(--amber) transparent transparent;
+}
+
+/* EXPERIENCE — terminal style */
+.terminal {
+  background: var(--bg2); border: 1px solid var(--line);
+  border-radius: 2px; overflow: hidden;
+}
+.terminal-bar {
+  background: var(--bg3); padding: 0.7rem 1rem;
+  display: flex; align-items: center; gap: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.t-dot { width: 10px; height: 10px; border-radius: 50%; }
+.t-dot.r { background: #ff5f56; }
+.t-dot.y { background: #ffbd2e; }
+.t-dot.g { background: #27c93f; }
+.terminal-title { font-size: 0.65rem; color: var(--ink-muted); margin-left: auto; letter-spacing: 0.06em; }
+.terminal-body { padding: 2rem; }
+.t-line { margin-bottom: 2rem; }
+.t-prompt {
+  font-size: 0.68rem; color: var(--electric); margin-bottom: 0.3rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.t-prompt::before { content: '$'; color: var(--amber); }
+.t-role { font-family: var(--syne); font-size: 1rem; font-weight: 700; color: var(--ink); }
+.t-company { font-size: 0.72rem; color: var(--amber); margin: 0.15rem 0 0.7rem; }
+.t-bullets { list-style: none; }
+.t-bullets li {
+  font-size: 0.78rem; color: var(--ink-muted); line-height: 1.65;
+  padding-left: 1.2rem; position: relative; margin-bottom: 0.2rem;
+}
+.t-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--ink-dim); }
+.t-sep { border: none; border-top: 1px dashed var(--line); margin: 1.5rem 0; }
+
+/* SKILLS — scattered tag cloud */
+.skills-cloud {
+  display: flex; flex-wrap: wrap; gap: 0.6rem;
+  max-width: 780px;
+}
+.sk {
+  font-size: 0.72rem; padding: 0.35rem 0.8rem;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  transition: all 0.2s;
+  cursor: default;
+}
+.sk.amber { border: 1px solid var(--amber-dim); color: var(--amber); }
+.sk.elec { border: 1px solid #2a8f65; color: var(--electric); }
+.sk.plain { border: 1px solid var(--ink-dim); color: var(--ink-muted); }
+.sk:hover { background: var(--amber); color: #000; border-color: var(--amber); transform: skewX(-4deg); }
+
+/* IMPACT — big number row */
+.impact-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--line); }
+.impact-cell {
+  background: var(--bg); padding: 2.5rem 2rem;
+  text-align: center; transition: background 0.2s;
+}
+.impact-cell:hover { background: var(--bg3); }
+.impact-num {
+  font-family: var(--syne); font-size: 3.5rem; font-weight: 800;
+  color: var(--amber); line-height: 1; letter-spacing: -0.04em;
+  margin-bottom: 0.5rem;
+}
+.impact-label { font-size: 0.65rem; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.1em; line-height: 1.5; }
+
+/* CTA */
+.cta-section {
+  padding: 6rem 2.5rem;
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 4rem; align-items: center;
+}
+.cta-label { font-size: 0.65rem; color: var(--amber); text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 1rem; }
+.cta-big {
+  font-family: var(--syne);
+  font-size: clamp(2.2rem, 6vw, 5rem);
+  font-weight: 800; line-height: 0.95;
+  letter-spacing: -0.04em; color: var(--ink);
+}
+.cta-big em { font-style: italic; font-weight: 400; color: var(--ink-muted); }
+.cta-sub { font-size: 0.8rem; color: var(--ink-muted); margin-top: 1.5rem; line-height: 1.7; max-width: 400px; }
+.cta-buttons { display: flex; flex-direction: column; gap: 1rem; align-items: flex-end; }
+.cta-btn-main {
+  font-family: var(--syne); font-size: 0.85rem; font-weight: 700;
+  text-decoration: none; color: #000;
+  background: var(--amber); padding: 1rem 2rem;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+  transition: background 0.2s, clip-path 0.2s;
+  white-space: nowrap;
+}
+.cta-btn-main:hover { background: var(--electric); clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%); }
+.cta-link { font-size: 0.7rem; color: var(--ink-muted); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+.cta-link:hover { color: var(--amber); }
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 1.5rem 2.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 0.62rem; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.1em;
+}
+
+/* SCROLL REVEAL */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+@media (max-width: 768px) {
+  body { cursor: auto; }
+  .cursor { display: none; }
+  nav { padding: 1rem 1.25rem; }
+  .nav-items { display: none; }
+  .hero { padding: 7rem 1.25rem 3rem; }
+  .hero-bottom { grid-template-columns: 1fr; }
+  .hero-stats { align-items: flex-start; flex-direction: row; flex-wrap: wrap; gap: 1.5rem; }
+  .h-stat { text-align: left; }
+  .section { padding: 3.5rem 1.25rem; }
+  .work-card, .work-card.wide, .work-card.full { grid-column: span 12; }
+  .impact-row { grid-template-columns: repeat(2,1fr); }
+  .cta-section { grid-template-columns: 1fr; gap: 2rem; }
+  .cta-buttons { align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-sig">YT<span>.portfolio</span></div>
+  <div class="nav-items">
+    <a href="#work">Work</a>
+    <a href="#xp">Experience</a>
+    <a href="#skills">Skills</a>
+  </div>
+  <a href="mailto:yash18y2@gmail.com" class="nav-hire">Hire me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg-text">WRITE</div>
+  <div class="hero-top">
+    <div class="hero-status">
+      <span class="blink"></span>
+      Available now — Werkstudent &amp; Freelance
+    </div>
+    <div class="hero-coords">
+      52.5200° N, 13.4050° E<br/>
+      Berlin, Germany<br/>
+      <span style="color:var(--amber)">+49 155 672 98540</span>
+    </div>
+  </div>
+
+  <div class="hero-name">
+    <div>Yash</div>
+    <div><span class="accent">Tiwari</span></div>
+    <div class="italic">writes things that rank.</div>
+  </div>
+
+  <div class="hero-bottom">
+    <p class="hero-desc">
+      Technical Content Writer with <strong>5+ years</strong> and <strong>1,500+ published pieces</strong> across cybersecurity, SaaS, and consumer tech. Electronics Engineering graduate. Data Science M.Sc. student. The writer who actually understands what he's writing about — which, surprisingly, is rare.
+    </p>
+    <div class="hero-stats">
+      <div class="h-stat">
+        <div class="h-stat-num">1,500<span>+</span></div>
+        <div class="h-stat-label">Articles published</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-num">200<span>+</span></div>
+        <div class="h-stat-label">Pentest reports</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Technical Writing<span class="dot">✦</span></span>
+    <span class="marquee-item">Cybersecurity Docs<span class="dot">✦</span></span>
+    <span class="marquee-item">SEO Strategy<span class="dot">✦</span></span>
+    <span class="marquee-item">OWASP · NIST<span class="dot">✦</span></span>
+    <span class="marquee-item">B2B SaaS<span class="dot">✦</span></span>
+    <span class="marquee-item">Ahrefs · SEMrush<span class="dot">✦</span></span>
+    <span class="marquee-item">Case Studies<span class="dot">✦</span></span>
+    <span class="marquee-item">Burp Suite<span class="dot">✦</span></span>
+    <span class="marquee-item">Long-form Content<span class="dot">✦</span></span>
+    <span class="marquee-item">Berlin · Remote<span class="dot">✦</span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">Technical Writing<span class="dot">✦</span></span>
+    <span class="marquee-item">Cybersecurity Docs<span class="dot">✦</span></span>
+    <span class="marquee-item">SEO Strategy<span class="dot">✦</span></span>
+    <span class="marquee-item">OWASP · NIST<span class="dot">✦</span></span>
+    <span class="marquee-item">B2B SaaS<span class="dot">✦</span></span>
+    <span class="marquee-item">Ahrefs · SEMrush<span class="dot">✦</span></span>
+    <span class="marquee-item">Case Studies<span class="dot">✦</span></span>
+    <span class="marquee-item">Burp Suite<span class="dot">✦</span></span>
+    <span class="marquee-item">Long-form Content<span class="dot">✦</span></span>
+    <span class="marquee-item">Berlin · Remote<span class="dot">✦</span></span>
+  </div>
+</div>
+
+<!-- WORK -->
+<section class="section reveal" id="work">
+  <div class="section-header">
+    <span class="section-num">[ 01 ]</span>
+    <h2 class="section-title">Selected <em>work</em></h2>
+  </div>
+
+  <div class="work-grid">
+
+    <!-- WIDE: BlueInfy pentest -->
+    <div class="work-card wide reveal">
+      <div class="wc-num">01 / 09</div>
+      <div class="wc-co">BlueInfy · Cybersecurity</div>
+      <h3 class="wc-title">200+ Penetration Testing &amp; Vulnerability Reports</h3>
+      <p class="wc-body">Translated raw Burp Suite findings into executive-ready and technical-grade reports — risk scoring, remediation paths, severity classifications. All aligned to OWASP and NIST. The kind of documentation that makes a CISO sleep better.</p>
+      <div class="wc-tags">
+        <span class="wc-tag">Pentest Docs</span>
+        <span class="wc-tag">OWASP / NIST</span>
+        <span class="wc-tag">Burp Suite</span>
+        <span class="wc-tag">Risk Analysis</span>
+      </div>
+      <span class="wc-lock">// NDA-protected · samples available on request</span>
+    </div>
+
+    <!-- BlueInfy SOPs -->
+    <div class="work-card reveal">
+      <div class="wc-num">02 / 09</div>
+      <div class="wc-co">BlueInfy · Cybersecurity</div>
+      <h3 class="wc-title">10+ Cybersecurity SOPs &amp; Internal Knowledge Base</h3>
+      <p class="wc-body">50+ security practices documented, standardised, and structured into a team knowledge base that cut onboarding time and became the compliance reference.</p>
+      <div class="wc-tags"><span class="wc-tag">SOPs</span><span class="wc-tag">Knowledge Base</span><span class="wc-tag">Compliance</span></div>
+      <span class="wc-lock">// Confidential · references available</span>
+    </div>
+
+    <!-- Clodura case study -->
+    <div class="work-card reveal">
+      <div class="wc-num">03 / 09</div>
+      <div class="wc-co">Space-O · Clodura.AI</div>
+      <h3 class="wc-title">SEO Case Study: 3.3M-Page SaaS Audit</h3>
+      <p class="wc-body">Documented a full technical SEO overhaul — 404s, canonicals, missing GTMs, broken CTAs. With measurable traffic and lead generation outcomes.</p>
+      <div class="wc-tags"><span class="wc-tag">Case Study</span><span class="wc-tag">Technical SEO</span><span class="wc-tag">B2B</span></div>
+      <span class="wc-lock">// Confidential · available on request</span>
+    </div>
+
+    <!-- AI sales -->
+    <div class="work-card reveal">
+      <div class="wc-num">04 / 09</div>
+      <div class="wc-co">Space-O · Clodura.AI</div>
+      <h3 class="wc-title">AI for Sales Prospecting: Long-form SEO Guide</h3>
+      <p class="wc-body">Comprehensive guide on AI-driven B2B pipelines — predictive analytics, automation, outreach. Built for snippet capture and free-trial conversion.</p>
+      <div class="wc-tags"><span class="wc-tag">Long-form</span><span class="wc-tag">AI / SaaS</span><span class="wc-tag">Conversion</span></div>
+      <span class="wc-lock">// Confidential · available on request</span>
+    </div>
+
+    <!-- MacBook Neo -->
+    <div class="work-card reveal">
+      <div class="wc-num">05 / 09</div>
+      <div class="wc-co">iGeeks Media</div>
+      <h3 class="wc-title">Best Accessories for the New MacBook Neo</h3>
+      <p class="wc-body">Affiliate roundup built to rank and convert — pairing recommendations with purchase-intent copy that drives click-through on monetised links.</p>
+      <div class="wc-tags"><span class="wc-tag">Affiliate SEO</span><span class="wc-tag">Product Review</span><span class="wc-tag">Apple</span></div>
+      <a class="wc-link" href="https://www.igeeksblog.com/best-macbook-neo-accessories/" target="_blank" rel="noopener">Read article →</a>
+    </div>
+
+    <!-- Duplicate photos -->
+    <div class="work-card reveal">
+      <div class="wc-num">06 / 09</div>
+      <div class="wc-co">iGeeks Media</div>
+      <h3 class="wc-title">Delete Duplicate Photos on iPhone &amp; iPad</h3>
+      <p class="wc-body">High-volume how-to guide structured for featured snippet capture — clear steps, device variants, reader-first tone. First-page rankings.</p>
+      <div class="wc-tags"><span class="wc-tag">How-to</span><span class="wc-tag">iOS</span><span class="wc-tag">Snippet SEO</span></div>
+      <a class="wc-link" href="https://www.igeeksblog.com/how-to-delete-duplicate-photos-on-iphone-ipad/" target="_blank" rel="noopener">Read article →</a>
+    </div>
+
+    <!-- Live Speech -->
+    <div class="work-card reveal">
+      <div class="wc-num">07 / 09</div>
+      <div class="wc-co">iGeeks Media</div>
+      <h3 class="wc-title">Live Speech &amp; Personal Voice on iPhone</h3>
+      <p class="wc-body">Accessibility guides that are technically precise without being alienating — the balance every good Apple writer must strike.</p>
+      <div class="wc-tags"><span class="wc-tag">Accessibility</span><span class="wc-tag">Apple</span><span class="wc-tag">How-to</span></div>
+      <a class="wc-link" href="https://www.igeeksblog.com/use-live-speech-on-iphone-mac-apple-watch/" target="_blank" rel="noopener">Read article →</a>
+    </div>
+
+    <!-- OneClick hotels -->
+    <div class="work-card reveal">
+      <div class="wc-num">08 / 09</div>
+      <div class="wc-co">OneClick IT Consultancy</div>
+      <h3 class="wc-title">Hotel Booking Engine &amp; Travel Tech Pages</h3>
+      <p class="wc-body">B2B service pages ranking for commercial keywords — written to speak to enterprise travel buyers. Published under the CEO's byline.</p>
+      <div class="wc-tags"><span class="wc-tag">Service Pages</span><span class="wc-tag">Travel Tech</span><span class="wc-tag">B2B</span></div>
+      <a class="wc-link" href="https://www.oneclickitsolution.com/travel/hotel-booking-engine-solutions" target="_blank" rel="noopener">View page →</a>
+    </div>
+
+    <!-- Node.js -->
+    <div class="work-card reveal">
+      <div class="wc-num">09 / 09</div>
+      <div class="wc-co">OneClick IT Consultancy</div>
+      <h3 class="wc-title">Node.js Development Company Landing Page</h3>
+      <p class="wc-body">High-intent commercial page for a competitive dev-services keyword — CTO-facing copy with credibility signals and a clean conversion path.</p>
+      <div class="wc-tags"><span class="wc-tag">Landing Page</span><span class="wc-tag">Dev Services</span><span class="wc-tag">Commercial SEO</span></div>
+      <a class="wc-link" href="https://www.oneclickitsolution.com/nodejs-development-company" target="_blank" rel="noopener">View page →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- IMPACT -->
+<div class="impact-row reveal">
+  <div class="impact-cell">
+    <div class="impact-num">1,500<span style="font-size:2rem">+</span></div>
+    <div class="impact-label">Articles published<br/>across all roles</div>
+  </div>
+  <div class="impact-cell">
+    <div class="impact-num">200<span style="font-size:2rem">+</span></div>
+    <div class="impact-label">Pentest reports to<br/>OWASP &amp; NIST standard</div>
+  </div>
+  <div class="impact-cell">
+    <div class="impact-num">80<span style="font-size:2rem">%</span></div>
+    <div class="impact-label">Organic traffic lift<br/>in 3 months (freelance)</div>
+  </div>
+  <div class="impact-cell">
+    <div class="impact-num">3.3<span style="font-size:2rem">M</span></div>
+    <div class="impact-label">Pages in a single<br/>SEO audit project</div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section class="section reveal" id="xp">
+  <div class="section-header">
+    <span class="section-num">[ 02 ]</span>
+    <h2 class="section-title">Experience <em>log</em></h2>
+  </div>
+  <div class="terminal">
+    <div class="terminal-bar">
+      <div class="t-dot r"></div><div class="t-dot y"></div><div class="t-dot g"></div>
+      <span class="terminal-title">yash@berlin ~ career.sh</span>
+    </div>
+    <div class="terminal-body">
+
+      <div class="t-line">
+        <div class="t-prompt">Technical Writer — BlueInfy, Ahmedabad · Jul 2025 – Feb 2026</div>
+        <div class="t-role">Technical Writer</div>
+        <div class="t-company">BlueInfy · Cybersecurity</div>
+        <ul class="t-bullets">
+          <li>200+ vulnerability and penetration testing reports for executive and technical audiences</li>
+          <li>100+ security vulnerabilities documented via Burp Suite, translated into structured, actionable reports</li>
+          <li>10+ SOPs + 50-entry knowledge base aligned to OWASP and NIST frameworks</li>
+        </ul>
+      </div>
+      <hr class="t-sep"/>
+
+      <div class="t-line">
+        <div class="t-prompt">Content Writer — OneClick IT Consultancy · Dec 2024 – Jun 2025</div>
+        <div class="t-role">Content Writer</div>
+        <div class="t-company">OneClick IT Consultancy · SaaS / Tech</div>
+        <ul class="t-bullets">
+          <li>160+ SaaS and technical articles supporting lead generation and organic traffic</li>
+          <li>100+ social media and marketing assets for brand visibility</li>
+          <li>On-page SEO optimisation improving rankings on multiple competitive keywords</li>
+        </ul>
+      </div>
+      <hr class="t-sep"/>
+
+      <div class="t-line">
+        <div class="t-prompt">Content Writer — Space-O Technologies · Apr 2024 – Dec 2024</div>
+        <div class="t-role">Content Writer</div>
+        <div class="t-company">Space-O Technologies · SaaS / Clients</div>
+        <ul class="t-bullets">
+          <li>400+ SEO-optimised articles and landing pages for SaaS clients across multiple niches</li>
+          <li>SERP and competitor analysis via Ahrefs &amp; SEMrush on 5+ client projects</li>
+          <li>Case studies, research reports, and marketing content for LabsMedia and SOI</li>
+        </ul>
+      </div>
+      <hr class="t-sep"/>
+
+      <div class="t-line">
+        <div class="t-prompt">Content Writer — iGeeks Media · Feb 2023 – Mar 2024</div>
+        <div class="t-role">Content Writer</div>
+        <div class="t-company">iGeeks Media · Consumer Tech</div>
+        <ul class="t-bullets">
+          <li>320+ technology articles and product guides on Apple and consumer technology</li>
+          <li>Consistent first-page Google rankings on target keywords</li>
+          <li>Multimedia content produced with design and product teams</li>
+        </ul>
+      </div>
+      <hr class="t-sep"/>
+
+      <div class="t-line">
+        <div class="t-prompt">Freelance Writer — Multiple International Clients · 2020 – 2022</div>
+        <div class="t-role">Freelance Technical &amp; SEO Writer</div>
+        <div class="t-company">10+ International Clients · Remote</div>
+        <ul class="t-bullets">
+          <li>1,500+ articles across SaaS, cybersecurity, and digital marketing</li>
+          <li>Up to 80% organic traffic growth in 3 months via analytics-led content iteration</li>
+          <li>Managed full editorial workflows including design and marketing coordination</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section reveal" id="skills">
+  <div class="section-header">
+    <span class="section-num">[ 03 ]</span>
+    <h2 class="section-title">The <em>toolkit</em></h2>
+  </div>
+  <div class="skills-cloud">
+    <span class="sk amber">Technical Writing</span>
+    <span class="sk amber">Cybersecurity Docs</span>
+    <span class="sk amber">Pentest Reports</span>
+    <span class="sk amber">OWASP / NIST</span>
+    <span class="sk amber">SOPs</span>
+    <span class="sk amber">Knowledge Bases</span>
+    <span class="sk elec">Long-form SEO</span>
+    <span class="sk elec">On-page Optimisation</span>
+    <span class="sk elec">Keyword Research</span>
+    <span class="sk elec">Backlink Strategy</span>
+    <span class="sk elec">SERP Analysis</span>
+    <span class="sk elec">Ahrefs</span>
+    <span class="sk elec">SEMrush</span>
+    <span class="sk elec">Google Analytics</span>
+    <span class="sk plain">Burp Suite</span>
+    <span class="sk plain">WordPress</span>
+    <span class="sk plain">Case Studies</span>
+    <span class="sk plain">White Papers</span>
+    <span class="sk plain">B2B Copy</span>
+    <span class="sk plain">Ghost Writing</span>
+    <span class="sk plain">Editorial Workflows</span>
+    <span class="sk plain">Python (PCEP)</span>
+    <span class="sk plain">Data Analytics</span>
+    <span class="sk plain">English C1</span>
+    <span class="sk plain">German B1</span>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section reveal" id="contact">
+  <div>
+    <div class="cta-label">[ Ready to hire? ]</div>
+    <div class="cta-big">
+      Stop reading.<br/>
+      Start <em>calling.</em>
+    </div>
+    <p class="cta-sub">Open to Werkstudent roles, freelance contracts, and full-time positions in Berlin and remotely. I move fast, I write clearly, and I've done this long enough to need minimal hand-holding.</p>
+  </div>
+  <div class="cta-buttons">
+    <a class="cta-btn-main" href="mailto:yash18y2@gmail.com">Email Yash</a>
+    <a class="cta-link" href="tel:+4915567298540">+49 155 672 98540</a>
+    <a class="cta-link" href="https://www.linkedin.com/in/yashislive/" target="_blank" rel="noopener">LinkedIn → yashislive</a>
+  </div>
+</section>
+
+<footer>
+  <span>© Yash Tiwari · Berlin</span>
+  <span>Technical Writer · Cybersecurity · SEO</span>
+  <span style="color:var(--amber)">yash18y2@gmail.com</span>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+document.querySelectorAll('a, button, .sk, .impact-cell, .work-card').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('big'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+});
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
